@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЗОНК — бросай кости, забирай банк</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="tb-left">
+      <span id="logo" data-act="go" data-arg="menu">🎲 ЗОНК</span>
+      <span id="tb-name" class="tb-chip" data-act="go" data-arg="profile">🧑 —</span>
+    </div>
+    <div class="tb-right">
+      <span id="tb-chips" class="tb-chip">🪙 0</span>
+      <span id="tb-stats" class="tb-chip">🏆 0-0</span>
+    </div>
+  </header>
+
+  <div id="banner-wrap"><img id="banner" src="assets/img/hero.png" alt=""></div>
+  <div id="feed"><div id="feed-track"></div></div>
+
+  <main id="content"></main>
+  <nav id="nav"></nav>
+</div>
+<div id="toasts"></div>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
