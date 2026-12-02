@@ -77,13 +77,10 @@ const UI = (function () {
   }
 
   /* ================= кости ================= */
-  const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
   function dieHtml(v, cls = "", attrs = "") {
     if (v == null || v === 0) return `<div class="die ghost ${cls}" ${attrs}></div>`;
-    const set = new Set(PIPS[v] || []);
-    let cells = "";
-    for (let i = 0; i < 9; i++) cells += set.has(i) ? `<span class="pip${v === 1 ? " r" : ""}"></span>` : "";
-    return `<div class="die ${cls}" ${attrs}>${cells}</div>`;
+    return `<div class="die ${cls}" ${attrs}>
+      <img src="assets/img/die${v}.png" alt="${v}" draggable="false"></div>`;
   }
 
   /* ================= экраны ================= */
@@ -93,6 +90,10 @@ const UI = (function () {
     const S = Game.state();
     const tournDone = S.lastTourn === Game.todayStr();
     return `
+      <div class="card" style="text-align:center;padding:10px">
+        <img src="assets/img/dice_deco.png" alt="кости"
+             style="width:min(100%,340px);border-radius:14px;display:inline-block">
+      </div>
       <div class="mode-grid">
         <div class="mode-card" data-act="startPractice">
           <span class="ico">🎲</span><h3>Тренировка</h3>
